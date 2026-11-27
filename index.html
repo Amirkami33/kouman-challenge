@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#11142b">
+<title>Kouman Challenge</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+
+:root{
+  --bg:#11142b;
+  --panel:#202344;
+  --panel2:#292c55;
+  --gold:#ffd34d;
+  --purple:#8755ff;
+  --blue:#37b7ff;
+  --green:#41d99b;
+  --red:#ff5474;
+  --text:#ffffff;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 50% 0%, #33376c 0%, transparent 45%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  min-height:100vh;
+}
+
+button{
+  font-family:inherit;
+  border:0;
+  cursor:pointer;
+  color:white;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+.hidden{
+  display:none!important;
+}
+
+.app{
+  width:100%;
+  max-width:650px;
+  min-height:100vh;
+  margin:auto;
+  padding:16px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:0 3px 15px #ffb00055;
+}
+
+.icon-btn{
+  background:#292d55;
+  border:1px solid #444878;
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  font-size:20px;
+}
+
+.screen{
+  animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+  text-align:center;
+  padding:20px 10px 24px;
+}
+
+.hero h1{
+  font-size:38px;
+  line-height:1.3;
+  margin:0;
+  font-weight:900;
+  color:var(--gold);
+}
+
+.hero p{
+  color:#c6c9e8;
+  margin-top:8px;
+}
+
+.hero-logo{
+  width:130px;
+  height:130px;
+  border-radius:35px;
+  margin:20px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  background:linear-gradient(145deg,#8857ff,#3820a6);
+  box-shadow:0 12px 35px #7652ff55;
+  transform:rotate(-4deg);
+}
+
+.card{
+  background:linear-gradient(145deg,#292d57,#1c1e3c);
+  border:1px solid #3b3e70;
+  border-radius:24px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 10px 25px #0002;
+}
+
+.section-title{
+  font-size:17px;
+  font-weight:800;
+  margin-bottom:14px;
+}
+
+.hosts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.host{
+  background:#171a34;
+  border:1px solid #383b67;
+  border-radius:18px;
+  text-align:center;
+  padding:12px 6px;
+}
+
+.host-avatar{
+  width:75px;
+  height:75px;
+  margin:auto;
+  border-radius:50%;
+  overflow:hidden;
+  background:linear-gradient(145deg,#4d54a5,#24264a);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+}
+
+.host-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.host-name{
+  font-weight:800;
+  margin-top:8px;
+}
+
+.host-role{
+  font-size:11px;
+  color:#aeb3df;
+}
+
+.primary{
+  width:100%;
+  border-radius:18px;
+  padding:16px;
+  font-size:18px;
+  font-weight:900;
+  background:linear-gradient(135deg,#ffd84e,#ff9d25);
+  color:#30214a;
+  box-shadow:0 7px 0 #b66b19;
+  margin-top:8px;
+}
+
+.secondary{
+  width:100%;
+  border-radius:16px;
+  padding:13px;
+  font-weight:800;
+  background:#363966;
+  margin-top:10px;
+}
+
+.rules{
+  color:#d5d7f4;
+  font-size:13px;
+  line-height:2;
+}
+
+/* GAME */
+
+.game-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.round-pill{
+  background:#343765;
+  padding:9px 14px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.timer-box{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:#451e49;
+  color:#ff83b5;
+  border-radius:30px;
+  padding:9px 14px;
+  font-weight:900;
+}
+
+.timer-box.warning{
+  animation:pulse .5s infinite alternate;
+  background:#a72d43;
+  color:white;
+}
+
+@keyframes pulse{
+  to{transform:scale(1.05)}
+}
+
+.progress{
+  height:8px;
+  background:#383b64;
+  border-radius:20px;
+  margin:14px 0;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#9259ff,#ffce46);
+  transition:width .3s;
+}
+
+.host-message{
+  background:#2b2e58;
+  border:1px solid #464a7c;
+  border-radius:18px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.host-mini{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:#5942a5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  flex-shrink:0;
+  overflow:hidden;
+}
+
+.host-mini img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.host-message-text{
+  font-size:13px;
+  line-height:1.8;
+  color:#e7e8ff;
+}
+
+.question{
+  font-size:21px;
+  line-height:1.8;
+  font-weight:900;
+  text-align:center;
+  padding:16px 8px;
+}
+
+.answers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.answer{
+  min-height:65px;
+  border-radius:18px;
+  background:#353962;
+  border:2px solid #454977;
+  padding:12px;
+  font-size:14px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.answer:hover{
+  background:#464b85;
+}
+
+.answer.correct{
+  background:#167b58;
+  border-color:#40e5a5;
+}
+
+.answer.wrong{
+  background:#8d2846;
+  border-color:#ff6686;
+}
+
+.answer:disabled{
+  cursor:default;
+  opacity:.9;
+}
+
+.answer-letter{
+  color:var(--gold);
+  margin-left:6px;
+}
+
+.contestants{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin:18px 0;
+}
+
+.contestant{
+  border-radius:16px;
+  padding:10px 4px;
+  background:#222447;
+  border:1px solid #383c6b;
+  text-align:center;
+  transition:.3s;
+}
+
+.contestant.active{
+  border-color:var(--gold);
+  background:#40375c;
+  box-shadow:0 0 15px #ffd34d25;
+}
+
+.contestant-avatar{
+  font-size:30px;
+}
+
+.contestant-name{
+  font-size:11px;
+  font-weight:800;
+  margin:5px 0;
+}
+
+.score{
+  font-size:15px;
+  font-weight:900;
+  color:var(--gold);
+}
+
+.feedback{
+  text-align:center;
+  font-weight:900;
+  font-size:16px;
+  min-height:32px;
+  margin:10px 0;
+}
+
+.feedback.good{
+  color:var(--green);
+}
+
+.feedback.bad{
+  color:var(--red);
+}
+
+.game-controls{
+  display:flex;
+  gap:10px;
+}
+
+.game-controls button{
+  flex:1;
+  background:#343760;
+  border-radius:15px;
+  padding:12px;
+  font-weight:800;
+}
+
+/* END SCREEN */
+
+.result-icon{
+  text-align:center;
+  font-size:80px;
+  margin:20px;
+}
+
+.result-title{
+  font-size:30px;
+  text-align:center;
+  font-weight:900;
+  color:var(--gold);
+}
+
+.final-scores{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:20px 0;
+}
+
+.score-row{
+  background:#292c52;
+  border-radius:14px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.score-row.winner{
+  border:1px solid var(--gold);
+  background:#48405c;
+}
+
+.small{
+  font-size:12px;
+  color:#aeb3df;
+}
+
+.footer{
+  text-align:center;
+  padding:20px 0;
+  color:#8186b4;
+  font-size:11px;
+}
+
+@media(max-width:380px){
+  .hero h1{font-size:30px}
+  .question{font-size:18px}
+  .answer{font-size:12px;padding:9px}
+  .contestant-name{font-size:10px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="logo">👑 Kouman Challenge</div>
+  <button class="icon-btn" onclick="goHome()" title="خانه">⌂</button>
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="screen">
+
+  <div class="hero">
+    <div class="hero-logo">🏆</div>
+    <h1>Kouman Challenge</h1>
+    <p>آماده‌ای قهرمان چالش بشی؟</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🎤 مجری‌های مسابقه</div>
+
+    <div class="hosts">
+
+      <div class="host">
+        <div class="host-avatar">
+          <img src="assets/characters/mia.png"
+               alt="میا"
+               onerror="this.style.display='none';this.parentElement.innerHTML='👩🏻‍🦱'">
+        </div>
+        <div class="host-name">میا</div>
+        <div class="host-role">مجری</div>
+      </div>
+
+      <div class="host">
+        <div class="host-avatar">
+          <img src="assets/characters/kourosh.png"
+               alt="کوروش"
+               onerror="this.style.display='none';this.parentElement.innerHTML='🧔🏻'">
+        </div>
+        <div class="host-name">کوروش</div>
+        <div class="host-role">مجری</div>
+      </div>
+
+      <div class="host">
+        <div class="host-avatar">
+          <img src="assets/characters/iman.png"
+               alt="ایمان"
+               onerror="this.style.display='none';this.parentElement.innerHTML='👨🏻'">
+        </div>
+        <div class="host-name">ایمان</div>
+        <div class="host-role">مجری</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">🎮 قوانین مسابقه</div>
+    <div class="rules">
+      🟡 هر مسابقه ۵ سؤال دارد.<br>
+      ⏱ برای هر سؤال ۱۲ ثانیه فرصت داری.<br>
+      ✅ جواب درست: ۱۰۰ امتیاز.<br>
+      ❌ جواب اشتباه: ۲۵ امتیاز منفی.<br>
+      💤 زمان تمام شود: صفر امتیاز.<br>
+      🤖 با ۳ رقیب هوش مصنوعی مسابقه می‌دهی.
+    </div>
+  </div>
+
+  <button class="primary" onclick="startGame()">
+    شروع مسابقه 🚀
+  </button>
+
+  <button class="secondary" onclick="showRules()">
+    قوانین بیشتر
+  </button>
+
+  <div class="footer">
+    Kouman Challenge • نسخه آزمایشی 1.0
+  </div>
+
+</section>
+
+<!-- GAME SCREEN -->
+
+<section id="game" class="screen hidden">
+
+  <div class="game-header">
+    <div class="round-pill" id="roundText">سؤال ۱ از ۵</div>
+
+    <div class="timer-box" id="timerBox">
+      ⏱ <span id="timer">12</span>
+    </div>
+
+    <button class="icon-btn" onclick="togglePause()">Ⅱ</button>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="host-message">
+    <div class="host-mini" id="hostAvatar">🧔🏻</div>
+    <div class="host-message-text" id="hostMessage">
+      آماده باش! سؤال بعدی رو شروع می‌کنیم.
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="question" id="questionText">
+      سؤال اینجا نمایش داده می‌شود
+    </div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+  </div>
+
+  <div class="section-title">🏁 جدول مسابقه</div>
+
+  <div class="contestants" id="contestants"></div>
+
+  <div class="game-controls">
+    <button onclick="togglePause()">⏸ توقف</button>
+    <button onclick="goHome()">🏠 خروج</button>
+  </div>
+
+</section>
+
+<!-- RESULT SCREEN -->
+
+<section id="result" class="screen hidden">
+
+  <div class="card">
+
+    <div class="result-icon" id="resultIcon">🏆</div>
+
+    <div class="result-title" id="resultTitle">
+      مسابقه تمام شد!
+    </div>
+
+    <p style="text-align:center;color:#c6c9e8" id="resultSubtitle">
+      نتیجه مسابقه
+    </p>
+
+    <div class="final-scores" id="finalScores"></div>
+
+    <button class="primary" onclick="startGame()">
+      🔄 مسابقه دوباره
+    </button>
+
+    <button class="secondary" onclick="goHome()">
+      🏠 صفحه اصلی
+    </button>
+
+  </div>
+
+</section>
+
+</div>
+
+<script>
+/* ==========================
+   GAME SETTINGS
+========================== */
+
+const TOTAL_QUESTIONS = 5;
+const QUESTION_TIME = 12;
+
+const players = [
+  {id:"you",name:"تو",emoji:"😎",score:0},
+  {id:"ai1",name:"رقیب ۱",emoji:"🤖",score:0},
+  {id:"ai2",name:"رقیب ۲",emoji:"🦊",score:0},
+  {id:"ai3",name:"رقیب ۳",emoji:"🐸",score:0}
+];
+
+/* ==========================
+   QUESTION DATABASE
+========================== */
+
+const questionBank = [
+
+{
+q:"بزرگ‌ترین سیاره منظومه شمسی کدام است؟",
+a:["زمین","مشتری","مریخ","زهره"],
+correct:1
+},
+
+{
+q:"کدام حیوان سریع‌ترین حیوان خشکی است؟",
+a:["شیر","اسب","یوزپلنگ","گرگ"],
+correct:2
+},
+
+{
+q:"پایتخت ژاپن کدام شهر است؟",
+a:["کیوتو","توکیو","اوساکا","هیروشیما"],
+correct:1
+},
+
+{
+q:"کدام سیاره به سیاره سرخ معروف است؟",
+a:["زحل","عطارد","مریخ","نپتون"],
+correct:2
+},
+
+{
+q:"یک ساعت چند دقیقه دارد؟",
+a:["۳۰","۴۵","۶۰","۹۰"],
+correct:2
+},
+
+{
+q:"کدام حیوان پستاندار است؟",
+a:["کوسه","دلفین","اختاپوس","ماهی"],
+correct:1
+},
+
+{
+q:"آب در فشار معمولی در چند درجه می‌جوشد؟",
+a:["۵۰","۷۵","۱۰۰","۱۵۰"],
+correct:2
+},
+
+{
+q:"کدام رنگ از ترکیب آبی و زرد ساخته می‌شود؟",
+a:["بنفش","سبز","نارنجی","قرمز"],
+correct:1
+},
+
+{
+q:"بزرگ‌ترین اقیانوس جهان کدام است؟",
+a:["اطلس","هند","آرام","منجمد شمالی"],
+correct:2
+},
+
+{
+q:"کدام یک برای اندازه‌گیری دما استفاده می‌شود؟",
+a:["خط‌کش","ترازو","دماسنج","قطب‌نما"],
+correct:2
+},
+
+{
+q:"کدام کشور به شکل چکمه معروف است؟",
+a:["فرانسه","ایتالیا","اسپانیا","آلمان"],
+correct:1
+},
+
+{
+q:"کدام عضو بدن خون را پمپ می‌کند؟",
+a:["ریه","مغز","کبد","قلب"],
+correct:3
+},
+
+{
+q:"نور خورشید تقریباً چند دقیقه طول می‌کشد تا به زمین برسد؟",
+a:["۱ دقیقه","۸ دقیقه","۲۰ دقیقه","۱ ساعت"],
+correct:1
+},
+
+{
+q:"کدام حیوان به تغییر رنگ معروف است؟",
+a:["خرگوش","آفتاب‌پرست","گربه","پاندا"],
+correct:1
+},
+
+{
+q:"کدام وسیله جهت‌ها را نشان می‌دهد؟",
+a:["دوربین","قطب‌نما","ساعت","میکروسکوپ"],
+correct:1
+},
+
+{
+q:"کدام فلز در دمای اتاق مایع است؟",
+a:["آهن","مس","جیوه","آلومینیوم"],
+correct:2
+},
+
+{
+q:"کدام پرنده نمی‌تواند پرواز کند؟",
+a:["عقاب","کبوتر","شترمرغ","گنجشک"],
+correct:2
+},
+
+{
+q:"کدام عدد زوج است؟",
+a:["۷","۹","۱۳","۲۴"],
+correct:3
+}
+];
+
+/* ==========================
+   GAME STATE
+========================== */
+
+let questions = [];
+let questionIndex = 0;
+let timeLeft = QUESTION_TIME;
+let timerInterval = null;
+let gamePaused = false;
+let questionLocked = false;
+let hostIndex = 0;
+
+const hostList = [
+  {
+    name:"میا",
+    emoji:"👩🏻‍🦱",
+    image:"assets/characters/mia.png"
+  },
+  {
+    name:"کوروش",
+    emoji:"🧔🏻",
+    image:"assets/characters/kourosh.png"
+  },
+  {
+    name:"ایمان",
+    emoji:"👨🏻",
+    image:"assets/characters/iman.png"
+  }
+];
+
+const hostLines = [
+  "خب! آماده‌ای؟ بریم سراغ سؤال بعدی!",
+  "حواست رو جمع کن! این یکی رو از دست نده!",
+  "ببینیم کی امروز قهرمان می‌شه!",
+  "وقت زیادی نداری! سریع جواب بده!",
+  "این سؤال می‌تونه نتیجه رو عوض کنه!"
+];
+
+/* ==========================
+   SCREEN MANAGEMENT
+========================== */
+
+function showScreen(screenId){
+
+  document.querySelectorAll(".screen").forEach(screen=>{
+    screen.classList.add("hidden");
+  });
+
+  document.getElementById(screenId).classList.remove("hidden");
+}
+
+function goHome(){
+
+  clearInterval(timerInterval);
+  gamePaused=false;
+
+  showScreen("home");
+}
+
+function showRules(){
+
+  alert(
+    "قوانین بازی:\n\n"+
+    "۵ سؤال در هر مسابقه\n"+
+    "۱۲ ثانیه برای هر سؤال\n"+
+    "جواب درست: +۱۰۰\n"+
+    "جواب اشتباه: -۲۵\n"+
+    "پاسخ ندادن: صفر\n\n"+
+    "با رقیب‌های هوش مصنوعی مسابقه بده!"
+  );
+}
+
+/* ==========================
+   START GAME
+========================== */
+
+function startGame(){
+
+  clearInterval(timerInterval);
+
+  players.forEach(p=>p.score=0);
+
+  questions = [...questionBank]
+    .sort(()=>Math.random()-.5)
+    .slice(0,TOTAL_QUESTIONS);
+
+  questionIndex=0;
+  gamePaused=false;
+  questionLocked=false;
+  hostIndex=0;
+
+  showScreen("game");
+
+  renderContestants();
+  loadQuestion();
+}
+
+/* ==========================
+   LOAD QUESTION
+========================== */
+
+function loadQuestion(){
+
+  clearInterval(timerInterval);
+
+  questionLocked=false;
+  timeLeft=QUESTION_TIME;
+
+  const q=questions[questionIndex];
+
+  document.getElementById("roundText").textContent=
+    `سؤال ${questionIndex+1} از ${TOTAL_QUESTIONS}`;
+
+  document.getElementById("timer").textContent=timeLeft;
+
+  document.getElementById("timerBox").classList.remove("warning");
+
+  document.getElementById("progressFill").style.width=
+    `${(questionIndex/TOTAL_QUESTIONS)*100}%`;
+
+  document.getElementById("questionText").textContent=q.q;
+
+  document.getElementById("feedback").textContent="";
+  document.getElementById("feedback").className="feedback";
+
+  showHostMessage();
+
+  renderAnswers(q);
+
+  renderContestants();
+
+  startTimer();
+}
+
+/* ==========================
+   HOST MESSAGE
+========================== */
+
+function showHostMessage(){
+
+  const host=hostList[hostIndex%hostList.length];
+
+  const avatar=document.getElementById("hostAvatar");
+
+  avatar.innerHTML="";
+
+  const img=document.createElement("img");
+  img.src=host.image;
+  img.alt=host.name;
+
+  img.onerror=()=>{
+    avatar.innerHTML=host.emoji;
+  };
+
+  avatar.appendChild(img);
+
+  const line=hostLines[Math.floor(Math.random()*hostLines.length)];
+
+  document.getElementById("hostMessage").textContent=
+    host.name+": "+line;
+
+  hostIndex++;
+}
+
+/* ==========================
+   ANSWERS
+========================== */
+
+function renderAnswers(q){
+
+  const box=document.getElementById("answers");
+
+  box.innerHTML="";
+
+  const letters=["الف","ب","ج","د"];
+
+  q.a.forEach((answer,index)=>{
+
+    const button=document.createElement("button");
+
+    button.className="answer";
+
+    button.innerHTML=
+      `<span class="answer-letter">${letters[index]}</span>`+
+      answer;
+
+    button.onclick=()=>selectAnswer(index);
+
+    box.appendChild(button);
+
+  });
+}
+
+/* ==========================
+   PLAYER ANSWER
+========================== */
+
+function selectAnswer(index){
+
+  if(questionLocked || gamePaused)return;
+
+  questionLocked=true;
+
+  clearInterval(timerInterval);
+
+  const q=questions[questionIndex];
+
+  const buttons=document.querySelectorAll(".answer");
+
+  buttons.forEach((button,i)=>{
+
+    button.disabled=true;
+
+    if(i===q.correct){
+      button.classList.add("correct");
+    }
+
+    if(i===index && index!==q.correct){
+      button.classList.add("wrong");
+    }
+
+  });
+
+  const feedback=document.getElementById("feedback");
+
+  if(index===q.correct){
+
+    players[0].score+=100;
+
+    feedback.textContent="🎉 آفرین! جواب درست بود +۱۰۰";
+
+    feedback.className="feedback good";
+
+  }else{
+
+    players[0].score-=25;
+
+    feedback.textContent="❌ جواب اشتباه بود! ۲۵ امتیاز کم شد";
+
+    feedback.className="feedback bad";
+
+  }
+
+  runAI();
+
+  renderContestants();
+
+  setTimeout(nextQuestion,1800);
+}
+
+/* ==========================
+   AI PLAYERS
+========================== */
+
+function runAI(){
+
+  const q=questions[questionIndex];
+
+  players.slice(1).forEach(player=>{
+
+    const skill=Math.random();
+
+    if(skill<.55){
+
+      player.score+=100;
+
+    }else if(skill<.80){
+
+      player.score-=25;
+
+    }else{
+
+      // بدون پاسخ
+    }
+
+  });
+}
+
+/* ==========================
+   TIMER
+========================== */
+
+function startTimer(){
+
+  timerInterval=setInterval(()=>{
+
+    if(gamePaused || questionLocked)return;
+
+    timeLeft--;
+
+    document.getElementById("timer").textContent=timeLeft;
+
+    if(timeLeft<=5){
+
+      document.getElementById("timerBox").classList.add("warning");
+
+    }
+
+    if(timeLeft<=0){
+
+      clearInterval(timerInterval);
+
+      timeoutAnswer();
+
+    }
+
+  },1000);
+}
+
+function timeoutAnswer(){
+
+  if(questionLocked)return;
+
+  questionLocked=true;
+
+  const buttons=document.querySelectorAll(".answer");
+
+  buttons.forEach((button,index)=>{
+
+    button.disabled=true;
+
+    if(index===questions[questionIndex].correct){
+      button.classList.add("correct");
+    }
+
+  });
+
+  const feedback=document.getElementById("feedback");
+
+  feedback.textContent="⏰ زمان تموم شد! امتیازی نگرفتی.";
+
+  feedback.className="feedback bad";
+
+  runAI();
+
+  renderContestants();
+
+  setTimeout(nextQuestion,1800);
+}
+
+/* ==========================
+   NEXT QUESTION
+========================== */
+
+function nextQuestion(){
+
+  if(questionIndex<TOTAL_QUESTIONS-1){
+
+    questionIndex++;
+
+    loadQuestion();
+
+  }else{
+
+    endGame();
+
+  }
+}
+
+/* ==========================
+   SCOREBOARD
+========================== */
+
+function renderContestants(){
+
+  const box=document.getElementById("contestants");
+
+  box.innerHTML="";
+
+  players.forEach((player,index)=>{
+
+    const card=document.createElement("div");
+
+    card.className="contestant";
+
+    if(index===0){
+      card.classList.add("active");
+    }
+
+    card.innerHTML=`
+      <div class="contestant-avatar">${player.emoji}</div>
+      <div class="contestant-name">${player.name}</div>
+      <div class="score">${player.score}</div>
+    `;
+
+    box.appendChild(card);
+
+  });
+}
+
+/* ==========================
+   PAUSE
+========================== */
+
+function togglePause(){
+
+  if(questionLocked)return;
+
+  gamePaused=!gamePaused;
+
+  if(gamePaused){
+
+    document.getElementById("hostMessage").textContent=
+      "⏸ مسابقه متوقف شده. هر وقت آماده بودی ادامه بده.";
+
+  }else{
+
+    showHostMessage();
+
+  }
+}
+
+/* ==========================
+   END GAME
+========================== */
+
+function endGame(){
+
+  clearInterval(timerInterval);
+
+  players.sort((a,b)=>b.score-a.score);
+
+  const winner=players[0];
+
+  const isWinner=winner.id==="you";
+
+  document.getElementById("resultIcon").textContent=
+    isWinner?"🏆":"😅";
+
+  document.getElementById("resultTitle").textContent=
+    isWinner?"تو قهرمان شدی!":"این بار نشد!";
+
+  document.getElementById("resultSubtitle").textContent=
+    isWinner
+    ?"عالی بود! همه رقبا رو شکست دادی."
+    :"برنده "+winner.name+" شد. دوباره تلاش کن!";
+
+  const box=document.getElementById("finalScores");
+
+  box.innerHTML="";
+
+  players.forEach((player,index)=>{
+
+    const row=document.createElement("div");
+
+    row.className="score-row";
+
+    if(index===0){
+      row.classList.add("winner");
+    }
+
+    row.innerHTML=`
+      <span>${index===0?"👑":""} ${player.emoji} ${player.name}</span>
+      <strong>${player.score} امتیاز</strong>
+    `;
+
+    box.appendChild(row);
+
+  });
+
+  showScreen("result");
+}
+
+/* ==========================
+   INITIALIZE
+========================== */
+
+showScreen("home");
+
+</script>
+</body>
+</html>
